@@ -668,6 +668,12 @@ body::before {
   font-weight: 500;
 }
 
+.progress-row .progress-label span {
+  display: inline;
+  margin-bottom: 0;
+  color: var(--pro-soft);
+}
+
 .progress-label strong {
   color: var(--pro-accent);
   font-size: 0.8rem;
