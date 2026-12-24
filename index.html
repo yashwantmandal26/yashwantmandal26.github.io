@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta name="google-site-verification" content="EZGFHo-Er7efUyDTiM5_NYgwQbfPLVc6wjZGJkTWcsY" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1018">
+  <meta name="theme-color" content="#f5f7fb">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1018" : "#f5f7fb");
+      } catch (e) {}
+    })();
+  </script>
   <title>Yashwant Mandal (Yashwant Mandal 07) | AI/ML, Android &amp; Software Engineer</title>
   <meta
     name="description"
@@ -42,8 +53,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261225b">
-  <link rel="stylesheet" href="professional.css?v=20261225b">
+  <link rel="stylesheet" href="styles.css?v=20261225c">
+  <link rel="stylesheet" href="professional.css?v=20261225c">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,17 +76,29 @@
           </span>
         </a>
 
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-links"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+        <div class="nav-controls">
+          <button
+            class="theme-toggle"
+            type="button"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme"
+          >
+            <span class="theme-icon" aria-hidden="true">&#9790;</span>
+          </button>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
 
         <div id="nav-links" class="nav-links">
           <a href="#projects">Projects</a>
@@ -864,6 +887,6 @@
     </footer>
   </div>
 
-  <script src="script.js?v=20261225b"></script>
+  <script src="script.js?v=20261225c"></script>
 </body>
 </html>

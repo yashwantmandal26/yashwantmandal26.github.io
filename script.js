@@ -139,6 +139,40 @@ if (filterButtons.length && projectCards.length) {
   });
 }
 
+// Theme toggle (default: light)
+const themeToggle = document.getElementById("theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+const applyTheme = (theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (themeMeta) {
+    themeMeta.setAttribute("content", theme === "dark" ? "#0b1018" : "#f5f7fb");
+  }
+  if (themeToggle) {
+    const isDark = theme === "dark";
+    const icon = themeToggle.querySelector(".theme-icon");
+    if (icon) {
+      icon.textContent = isDark ? "☀" : "☾";
+    }
+    const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.setAttribute("title", label);
+  }
+};
+
+applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {}
+    applyTheme(next);
+  });
+}
+
 // Copy email button
 document.querySelectorAll("[data-copy-email]").forEach((button) => {
   button.addEventListener("click", async () => {
