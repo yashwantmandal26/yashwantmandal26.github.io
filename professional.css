@@ -403,6 +403,10 @@ body::before {
   flex-wrap: nowrap;
 }
 
+.stat-value--tight {
+  gap: 0.04rem;
+}
+
 .stat-number {
   font-size: clamp(1.75rem, 2.6vw, 2.2rem);
   font-weight: 700;
