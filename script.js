@@ -4,17 +4,16 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const reveals = document.querySelectorAll(".reveal");
 const statNumbers = document.querySelectorAll(".stat-number");
 const navLinks = document.querySelectorAll(".nav-links a");
-const sections = [...document.querySelectorAll("section[id]")];
-const yearNode = document.querySelector("#year");
-
-if (yearNode) {
-  yearNode.textContent = new Date().getFullYear();
-}
+const navToggle = document.querySelector(".nav-toggle");
+const navMenu = document.querySelector(".nav-links");
+const trackedSections = [...document.querySelectorAll("main section[id]")].filter(
+  (section) => section.id !== "top"
+);
 
 const animateValue = (node) => {
   const target = Number(node.dataset.target || 0);
   const decimals = Number(node.dataset.decimals || 0);
-  const duration = 1200;
+  const duration = 900;
   const startTime = performance.now();
 
   const step = (currentTime) => {
@@ -58,32 +57,89 @@ if (prefersReducedMotion) {
         revealObserver.unobserve(entry.target);
       });
     },
-    { threshold: 0.18, rootMargin: "0px 0px -6% 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
   );
 
   reveals.forEach((item) => revealObserver.observe(item));
 }
 
-if (sections.length && navLinks.length) {
+// Scroll-spy: none active on hero; Contact always activates at page bottom
+if (trackedSections.length && navLinks.length) {
   const updateActiveLink = () => {
-    const marker = window.scrollY + window.innerHeight * 0.24;
-    let activeId = sections[0].id;
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    let activeId = "";
 
-    sections.forEach((section) => {
-      if (marker >= section.offsetTop) {
-        activeId = section.id;
-      }
-    });
+    if (nearBottom) {
+      activeId = "contact";
+    } else {
+      const marker = window.scrollY + Math.max(150, window.innerHeight * 0.25);
+      trackedSections.forEach((section) => {
+        if (marker >= section.offsetTop) {
+          activeId = section.id;
+        }
+      });
+    }
 
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === `#${activeId}`);
+      link.classList.toggle("is-active", activeId !== "" && link.getAttribute("href") === `#${activeId}`);
     });
   };
 
   updateActiveLink();
   window.addEventListener("scroll", updateActiveLink, { passive: true });
+  window.addEventListener("resize", updateActiveLink, { passive: true });
 }
 
+// Mobile navigation toggle
+if (navToggle && navMenu) {
+  const closeMenu = () => {
+    navToggle.setAttribute("aria-expanded", "false");
+    navMenu.classList.remove("is-open");
+  };
+
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.setAttribute("aria-expanded", String(!isOpen));
+    navMenu.classList.toggle("is-open", !isOpen);
+  });
+
+  navLinks.forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+}
+
+// Project category filtering
+const filterButtons = document.querySelectorAll(".filter-pill");
+const projectCards = document.querySelectorAll("#project-grid .project-card");
+
+if (filterButtons.length && projectCards.length) {
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter || "all";
+
+      filterButtons.forEach((pill) => {
+        const active = pill === button;
+        pill.classList.toggle("is-active", active);
+        pill.setAttribute("aria-selected", String(active));
+      });
+
+      projectCards.forEach((card) => {
+        const matches = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("is-hidden", !matches);
+        card.classList.toggle("is-unfeatured", card.classList.contains("featured") && filter !== "all");
+        if (matches) {
+          card.classList.add("is-visible");
+        }
+      });
+    });
+  });
+}
+
+// Copy email button
 document.querySelectorAll("[data-copy-email]").forEach((button) => {
   button.addEventListener("click", async () => {
     const email = button.dataset.copyEmail;
