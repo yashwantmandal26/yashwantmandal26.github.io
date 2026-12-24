@@ -608,6 +608,18 @@ body::before {
     rgba(17, 24, 36, 0.9);
 }
 
+.inline-email {
+  color: var(--pro-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.button {
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
 .site-footer {
   padding: 1rem 0 2.5rem;
   color: var(--pro-muted);

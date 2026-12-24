@@ -83,3 +83,30 @@ if (sections.length && navLinks.length) {
   updateActiveLink();
   window.addEventListener("scroll", updateActiveLink, { passive: true });
 }
+
+document.querySelectorAll("[data-copy-email]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const email = button.dataset.copyEmail;
+    if (!email) {
+      return;
+    }
+
+    const originalText = button.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(email);
+      button.textContent = "Copied!";
+    } catch {
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      button.textContent = "Copied!";
+    }
+
+    window.setTimeout(() => {
+      button.textContent = originalText;
+    }, 2000);
+  });
+});
